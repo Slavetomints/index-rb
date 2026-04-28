@@ -24,6 +24,39 @@
   </head>
 
   <body>
+    <nav class="topbar">
+
+  <div class="topbar-left">
+    <%= link_to "index-rb", root_path, class: "logo" %>
+  </div>
+
+  <div class="topbar-right">
+
+    <% if user_signed_in? %>
+
+      <span>
+        <%= current_user.email %>
+      </span>
+
+      <%= button_to "Logout",
+          destroy_user_session_path,
+          method: :delete,
+          class: "logout-button" %>
+
+    <% else %>
+
+      <%= link_to "Login",
+          new_user_session_path %>
+
+      <%= link_to "Sign Up",
+          new_user_registration_path %>
+
+    <% end %>
+
+  </div>
+
+</nav>
     <%= yield %>
   </body>
+  
 </html>

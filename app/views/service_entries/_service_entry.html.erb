@@ -1,22 +1,64 @@
-<div id="<%= dom_id service_entry %>">
-  <div>
-    <strong>Name:</strong>
-    <%= service_entry.name %>
-  </div>
+<div id="<%= dom_id service_entry %>" class="service-card">
 
-  <div>
-    <strong>Url:</strong>
-    <%= service_entry.url %>
-  </div>
+  <a
+    href="<%= service_entry.url %>"
+    target="_blank"
+    class="service-main"
+  >
 
-  <div>
-    <strong>Description:</strong>
-    <%= service_entry.description %>
-  </div>
-  
-  <div>
-    <strong>Image:</strong>
-    <%= image_tag service_entry.image, width: 80 %>
+    <div class="service-image-wrapper">
+
+      <% if service_entry.image.attached? %>
+
+        <%= image_tag service_entry.image,
+            class: "service-image" %>
+
+      <% else %>
+
+        <div class="service-placeholder">
+          ?
+        </div>
+
+      <% end %>
+
+    </div>
+
+    <div class="service-content">
+
+      <h2>
+        <%= service_entry.name %>
+      </h2>
+
+      <p>
+        <%= service_entry.description %>
+      </p>
+
+    </div>
+
+  </a>
+
+  <div class="service-footer">
+
+    <span class="service-url">
+      <%= service_entry.url %>
+    </span>
+
+    <div class="service-actions">
+
+      <%= link_to "Edit",
+          edit_service_entry_path(service_entry),
+          class: "edit-button" %>
+
+      <%= button_to "Delete",
+          service_entry,
+          method: :delete,
+          data: {
+            turbo_confirm: "Delete this service?"
+          },
+          class: "delete-button" %>
+
+    </div>
+
   </div>
 
 </div>

@@ -1,4 +1,5 @@
 class ServiceEntriesController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_service_entry, only: %i[ show edit update destroy ]
 
   # GET /service_entries or /service_entries.json
