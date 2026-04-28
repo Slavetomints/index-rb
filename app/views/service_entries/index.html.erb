@@ -1,0 +1,64 @@
+<div class="page">
+
+  <header class="hero">
+    <h1>index-rb</h1>
+    <p>Your homelab service index</p>
+
+    <%= link_to "Add Service", new_service_entry_path, class: "add-service-button" %>
+  </header>
+
+  <div class="services-grid">
+    <% @service_entries.each do |service_entry| %>
+
+      <div class="service-card">
+
+        <a
+          href="<%= service_entry.url %>"
+          target="_blank"
+          class="service-main"
+        >
+
+          <div class="service-image-wrapper">
+            <% if service_entry.image.attached? %>
+              <%= image_tag service_entry.image, class: "service-image" %>
+            <% else %>
+              <div class="service-placeholder">
+                ?
+              </div>
+            <% end %>
+          </div>
+
+          <div class="service-content">
+            <h2><%= service_entry.name %></h2>
+
+            <p>
+              <%= service_entry.description %>
+            </p>
+          </div>
+
+        </a>
+
+        <div class="service-footer">
+          <span class="service-url">
+            <%= service_entry.url %>
+          </span>
+
+          <div class="service-actions">
+            <%= link_to "Edit",
+                edit_service_entry_path(service_entry),
+                class: "edit-button" %>
+
+            <%= button_to "Delete",
+                service_entry,
+                method: :delete,
+                data: { turbo_confirm: "Delete this service?" },
+                class: "delete-button" %>
+          </div>
+        </div>
+
+      </div>
+
+    <% end %>
+  </div>
+
+</div>

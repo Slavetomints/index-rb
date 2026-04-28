@@ -1,0 +1,22 @@
+<div id="<%= dom_id service_entry %>">
+  <div>
+    <strong>Name:</strong>
+    <%= service_entry.name %>
+  </div>
+
+  <div>
+    <strong>Url:</strong>
+    <%= service_entry.url %>
+  </div>
+
+  <div>
+    <strong>Description:</strong>
+    <%= service_entry.description %>
+  </div>
+  
+  <div>
+    <strong>Image:</strong>
+    <%= image_tag service_entry.image, width: 80 %>
+  </div>
+
+</div>
